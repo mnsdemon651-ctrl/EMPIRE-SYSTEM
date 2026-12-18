@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMPIRE SYSTEM - نظام إمباير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: rgba(20, 27, 45, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-soft: #f5d77f;
+      --sapphire: #3b82f6;
+      --sapphire-soft: #60a5fa;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.10), transparent 40%),
+        linear-gradient(160deg, var(--bg-main) 0%, #0f172a 50%, #0b0f19 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+    .hidden { display: none !important; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .card-gold { border-color: var(--border-gold); }
+
+    /* Login View */
+    .login-wrap {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: #070a12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
+    }
+
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    h1, h2, h3 { color: #f8fafc; font-weight: 800; }
+    .brand-title {
+      font-size: 1.65rem;
+      background: linear-gradient(90deg, var(--gold-soft), var(--sapphire-soft));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .subtitle { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; }
+
+    input, select, textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+      margin-bottom: 10px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #0b0f19;
+    }
+    .btn-gold:hover { filter: brightness(1.1); }
+
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--sapphire-soft); }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+    .btn-success {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .w-full { width: 100%; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .mini-logo {
+      width: 44px; height: 44px; border-radius: 12px; object-fit: cover;
+      border: 1px solid var(--border-gold);
+      background: #070a12;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+    }
+
+    /* Bento Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .xp-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .xp-ring {
+      width: 112px; height: 112px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      background: conic-gradient(var(--gold) var(--deg, 0deg), rgba(30, 41, 59, 0.9) 0deg);
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .xp-ring::after {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      background: #0f1626;
+      border-radius: 50%;
+    }
+    .xp-ring > div { position: relative; z-index: 1; }
+    .xp-lvl { font-size: 1.7rem; font-weight: 800; color: var(--gold-soft); line-height: 1; }
+
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .wallet-grid { grid-template-columns: 1fr; }
+    }
+    .stat-tile {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: #f8fafc; margin-top: 4px; }
+
+    /* Tabs & Actions */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(59, 130, 246, 0.25));
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    /* Record pre */
+    .record-box {
+      background: #090d16;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 18px;
+      white-space: pre-wrap;
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: #f1f5f9;
+      text-align: right;
+    }
+
+    /* Lists */
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .ability-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .ability-card img {
+      width: 100%; height: 150px; object-fit: cover;
+      background: #070a12;
+      display: block;
+    }
+    .ability-body { padding: 12px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #111827;
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      z-index: 99;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+    .muted { color: var(--text-muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGIN VIEW -->
+    <div id="loginView" class="login-wrap">
+      <div class="card card-gold login-box">
+        <div class="logo-wrap" id="loginLogoWrap"></div>
+        <div class="brand-title">EMPIRE SYSTEM</div>
+        <div class="subtitle">نِـظـام إمـبـايـر — بوابة السجلات الملكية</div>
+        <input type="password" id="loginCodeInput" placeholder="أدخل الكود الخاص بك..." />
+        <button type="button" class="btn-gold w-full" onclick="handleLogin()">🔑 دخول</button>
+        <p id="loginError" style="color:#fda4af; font-size:0.86rem; margin-top:10px;"></p>
+      </div>
+    </div>
+
+    <!-- PLAYER VIEW -->
+    <div id="playerView" class="hidden">
+      <div class="card topbar">
+        <div class="brand-row">
+          <img id="playerMiniLogo" class="mini-logo" alt="EMPIRE" />
+          <div>
+            <div style="font-weight:800; font-size:1.1rem;">EMPIRE SYSTEM</div>
+            <span class="badge" id="seasonBadge">الموسم الأول</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" onclick="openAnnouncements()">📢 الإعلانات</button>
+          <button type="button" class="btn-danger" onclick="logout()">🚪 خروج</button>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="card card-gold xp-box">
+          <div class="xp-ring" id="xpRing">
+            <div>
+              <div class="xp-lvl" id="pLevel">1</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">المستوى</div>
+            </div>
+          </div>
+          <div style="font-weight:800; font-size:1.15rem;" id="pName">لاعب</div>
+          <div class="muted" id="pXpText">XP 0 / 1000</div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:12px; color:var(--gold-soft);">المحفظة والأرصدة</div>
+          <div class="wallet-grid">
+            <div class="stat-tile">
+              <div class="stat-label">🪙 الكوينز</div>
+              <div class="stat-val" id="pCoins">0</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">💎 الجواهر</div>
+              <div class="stat-val" id="pGems">0</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">💵 الدولار</div>
+              <div class="stat-val" id="pDollars">0</div>
+            </div>
+          </div>
+          <div class="actions-bar" style="margin-top:16px; margin-bottom:0;">
+            <button type="button" class="btn-primary" onclick="openShop()">🛒 متجر القدرات</button>
+            <button type="button" class="btn-ghost" onclick="copyRecord()">📋 نسخ السجل</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="btn-ghost tab-btn active" data-tab="record" onclick="switchPlayerTab('record')">📜 السجل</button>
+        <button type="button" class="btn-ghost tab-btn" data-tab="cards" onclick="switchPlayerTab('cards')">🃏 بطاقات قدراتي</button>
+        <button type="button" class="btn-ghost tab-btn" data-tab="missions" onclick="switchPlayerTab('missions')">🎯 المهام الموسمية</button>
+      </div>
+
+      <div id="tab-record" class="card">
+        <div class="record-box" id="recordPreview"></div>
+      </div>
+
+      <div id="tab-cards" class="card hidden">
+        <h3 style="margin-bottom:12px;">🃏 بطاقات قدراتي</h3>
+        <div id="playerAbilitiesGrid" class="cards-grid"></div>
+      </div>
+
+      <div id="tab-missions" class="card hidden">
+        <h3 style="margin-bottom:6px;">🎯 المهام الموسمية — المستوى <span id="missionLevelTitle">1</span></h3>
+        <p class="muted" style="margin-bottom:14px;">أتمم المهام لترتقي لمستوى جديد وتفتح مهام أصعب وجوائز متجددة.</p>
+        <div id="missionsList"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div id="adminView" class="hidden">
+      <div class="card card-gold topbar">
+        <div class="brand-row">
+          <img id="adminMiniLogo" class="mini-logo" alt="EMPIRE" />
+          <div>
+            <div style="font-weight:800; font-size:1.15rem; color:var(--gold-soft);">لوحة تحكم المالك — EMPIRE SYSTEM</div>
+            <span class="badge" id="adminSeasonBadge">الموسم الأول</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" onclick="openJsonModal()">💾 تصدير / استيراد JSON</button>
+          <button type="button" class="btn-danger" onclick="logout()">🚪 خروج</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="btn-ghost tab-btn active" data-atab="players" onclick="switchAdminTab('players')">👤 اللاعبون والسجلات</button>
+        <button type="button" class="btn-ghost tab-btn" data-atab="missions" onclick="switchAdminTab('missions')">🎯 المهام والجوائز</button>
+        <button type="button" class="btn-ghost tab-btn" data-atab="shop" onclick="switchAdminTab('shop')">🛒 المتجر</button>
+        <button type="button" class="btn-ghost tab-btn" data-atab="announcements" onclick="switchAdminTab('announcements')">📢 الإعلانات</button>
+        <button type="button" class="btn-ghost tab-btn" data-atab="settings" onclick="switchAdminTab('settings')">⚙️ الموسم والإعدادات</button>
+      </div>
+
+      <!-- Admin Players -->
+      <div id="atab-players" class="card">
+        <h3 style="margin-bottom:10px;">إضافة / تعديل لاعب</h3>
+        <div class="grid-2">
+          <input type="text" id="aPlayerCode" placeholder="كود دخول اللاعب (مثال: EMP01)" />
+          <input type="text" id="aPlayerName" placeholder="اسم اللاعب" />
+          <input type="text" id="aPlayerTitle" placeholder="اللقب (مثال: مـحآࢪب🍁)" />
+          <input type="text" id="aPlayerKingdom" placeholder="المملكة (أو —)" />
+          <input type="number" id="aPlayerWarnings" placeholder="الإنذارات" value="0" />
+          <input type="text" id="aPlayerStatus" placeholder="الحالة (مثال: نشـط)" value="نشـط" />
+          <input type="number" id="aPlayerLevel" placeholder="المستوى" value="1" />
+          <input type="number" id="aPlayerXp" placeholder="XP الحالي" value="0" />
+          <input type="number" id="aPlayerCoins" placeholder="الكوينز" value="0" />
+          <input type="number" id="aPlayerGems" placeholder="الجواهر" value="0" />
+          <input type="number" id="aPlayerDollars" placeholder="الدولار" value="0" />
+          <input type="text" id="aPlayerWeapons" placeholder="الأسلحة (أو —)" />
+          <input type="text" id="aPlayerCompanion" placeholder="المرافق (أو —)" />
+          <input type="text" id="aPlayerPoints" placeholder="بآويـنت (مثال: 00)" value="00" />
+        </div>
+        <textarea id="aPlayerWisdom" rows="2" placeholder="الحكمة..."></textarea>
+        <button type="button" class="btn-gold" onclick="savePlayer()">💾 حفظ بيانات اللاعب</button>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+        <h3 style="margin-bottom:10px;">إدارة قدرات لاعب</h3>
+        <div class="grid-2">
+          <select id="aAbilityPlayerSelect"></select>
+          <input type="text" id="aAbilityName" placeholder="اسم القدرة" />
+          <select id="aAbilityCategory">
+            <option value="حقيقية">قدرات حقيقية</option>
+            <option value="عادية">قدرات عادية</option>
+            <option value="خارقة">قدرات خارقة</option>
+          </select>
+          <input type="text" id="aAbilityImgUrl" placeholder="رابط صورة القدرة (اختياري)" />
+        </div>
+        <button type="button" class="btn-primary" onclick="addAbilityToPlayer()">➕ إضافة قدرة للاعب</button>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+        <h3 style="margin-bottom:10px;">قائمة اللاعبين</h3>
+        <div id="adminPlayersList"></div>
+      </div>
+
+      <!-- Admin Missions -->
+      <div id="atab-missions" class="card hidden">
+        <h3 style="margin-bottom:10px;">إضافة مهمة جديدة لمستوى معين</h3>
+        <div class="grid-2">
+          <input type="number" id="aMissionLevel" placeholder="المستوى (مثال: 1)" value="1" />
+          <input type="text" id="aMissionTitle" placeholder="عنوان المهمة" />
+          <select id="aMissionRewardType">
+            <option value="xp">XP (خبرة)</option>
+            <option value="coins">كوينز</option>
+            <option value="gems">جواهر</option>
+            <option value="dollars">دولار</option>
+          </select>
+          <input type="number" id="aMissionRewardAmount" placeholder="قيمة الجائزة" />
+        </div>
+        <button type="button" class="btn-gold" onclick="addAdminMission()">➕ إضافة المهمة</button>
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+        <div id="adminMissionsList"></div>
+      </div>
+
+      <!-- Admin Shop -->
+      <div id="atab-shop" class="card hidden">
+        <h3 style="margin-bottom:10px;">إضافة مهارة/قدرة للمتجر</h3>
+        <div class="grid-2">
+          <input type="text" id="aShopName" placeholder="اسم القدرة" />
+          <select id="aShopCategory">
+            <option value="حقيقية">قدرات حقيقية</option>
+            <option value="عادية">قدرات عادية</option>
+            <option value="خارقة">قدرات خارقة</option>
+          </select>
+          <select id="aShopCurrency">
+            <option value="coins">كوينز</option>
+            <option value="gems">جواهر</option>
+            <option value="dollars">دولار</option>
+          </select>
+          <input type="number" id="aShopPrice" placeholder="السعر" />
+        </div>
+        <input type="text" id="aShopImgUrl" placeholder="رابط صورة القدرة (اختياري)" />
+        <button type="button" class="btn-gold" onclick="addShopItem()">➕ إضافة للمتجر</button>
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+        <div id="adminShopList"></div>
+      </div>
+
+      <!-- Admin Announcements -->
+      <div id="atab-announcements" class="card hidden">
+        <h3 style="margin-bottom:10px;">نشر إعلان جديد (يبقى محفوظاً ويراه جميع اللاعبين)</h3>
+        <textarea id="aAnnText" rows="3" placeholder="اكتب نص الإعلان هنا..."></textarea>
+        <button type="button" class="btn-gold" onclick="postAnnouncement()">📢 نشر الإعلان</button>
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+        <div id="adminAnnList"></div>
+      </div>
+
+      <!-- Admin Settings -->
+      <div id="atab-settings" class="card hidden">
+        <h3 style="margin-bottom:10px;">إدارة الموسم</h3>
+        <input type="text" id="aNewSeasonName" placeholder="اسم الموسم الجديد (مثال: الموسم الثاني - عهد الظلال)" />
+        <button type="button" class="btn-primary" onclick="startNewSeason()">🔄 إنهاء الموسم الحالي وبدء الجديد</button>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+        <h3 style="margin-bottom:10px;">شعار النظام</h3>
+        <input type="text" id="aLogoUrl" placeholder="رابط صورة الشعار (اتركه فارغاً لاستخدام الشعار الافتراضي)" />
+        <button type="button" class="btn-gold" onclick="updateLogo()">🖼️ تحديث الشعار</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="shopModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🛒 متجر القدرات</h3>
+        <button type="button" class="btn-ghost" onclick="closeModal('shopModal')">✖ إغلاق</button>
+      </div>
+      <div class="tabs">
+        <button type="button" class="btn-ghost tab-btn active" onclick="renderShop('حقيقية', this)">قدرات حقيقية</button>
+        <button type="button" class="btn-ghost tab-btn" onclick="renderShop('عادية', this)">قدرات عادية</button>
+        <button type="button" class="btn-ghost tab-btn" onclick="renderShop('خارقة', this)">قدرات خارقة</button>
+      </div>
+      <div id="shopItemsGrid" class="cards-grid"></div>
+    </div>
+  </div>
+
+  <div id="annModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>📢 الإعلانات</h3>
+        <button type="button" class="btn-ghost" onclick="closeModal('annModal')">✖ إغلاق</button>
+      </div>
+      <div id="playerAnnList"></div>
+    </div>
+  </div>
+
+  <div id="jsonModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>💾 تصدير / استيراد البيانات (JSON)</h3>
+        <button type="button" class="btn-ghost" onclick="closeModal('jsonModal')">✖ إغلاق</button>
+      </div>
+      <p class="muted" style="margin-bottom:8px;">انسخ هذا النص لحفظ نسخة احتياطية، أو الصق نسخة سابقة واضغط استيراد:</p>
+      <textarea id="jsonArea" rows="10"></textarea>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-ghost" onclick="copyJson()">📋 نسخ JSON</button>
+        <button type="button" class="btn-gold" onclick="importJson()">📥 استيراد وحفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script>
+    const ADMIN_CODE = 'AD_MIN651_156';
+    const STORAGE_KEY = 'empire_system_data_v3';
+
+    const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="#070a12"/>
+        <path d="M22 46 L42 28 L60 44 L78 28 L98 46 L90 60 L30 60 Z" fill="#e2e8f0"/>
+        <polygon points="32,66 56,66 44,98" fill="#38bdf8"/>
+        <polygon points="64,66 88,66 76,98" fill="#cbd5e1"/>
+      </svg>`
+    );
+
+    function requiredXp(level) {
+      return 500 + level * 500;
+    }
+
+    function generateLevelMissions(level) {
+      const totalXp = requiredXp(level);
+      const xp1 = Math.round(totalXp * 0.30);
+      const xp2 = Math.round(totalXp * 0.35);
+      const xp3 = totalXp - xp1 - xp2;
+
+      const c1 = 15000 + ((level * 3000) % 7000);
+      const c2 = 17000;
+      const c3 = 50000 - c1 - c2;
+
+      const g1 = 90 + ((level * 15) % 35);
+      const g2 = 200 - g1;
+
+      const difficulty = level === 1 ? 'مبتدئ' : level === 2 ? 'متوسط' : level === 3 ? 'متقدم' : 'إمبراطوري';
+
+      return [
+        { id: `l${level}_x1`, level, title: `[${difficulty}] الفوز في ${level + 1} نزالات فردية`, rewardType: 'xp', rewardAmount: xp1 },
+        { id: `l${level}_x2`, level, title: `[${difficulty}] إتمام تحدي الساحة رقم ${level}`, rewardType: 'xp', rewardAmount: xp2 },
+        { id: `l${level}_x3`, level, title: `[${difficulty}] المشاركة في ${level + 1} مواجهات جماعية`, rewardType: 'xp', rewardAmount: xp3 },
+        { id: `l${level}_c1`, level, title: `[${difficulty}] جمع غنائم النشاط اليومي (${level} أيام)`, rewardType: 'coins', rewardAmount: c1 },
+        { id: `l${level}_c2`, level, title: `[${difficulty}] إثبات الولاء في مجتمع النظام`, rewardType: 'coins', rewardAmount: c2 },
+        { id: `l${level}_c3`, level, title: `[${difficulty}] إكمال مهمة التحالف للمستوى ${level}`, rewardType: 'coins', rewardAmount: c3 },
+        { id: `l${level}_g1`, level, title: `[${difficulty}] اجتياز اختبار النخبة (${level})`, rewardType: 'gems', rewardAmount: g1 },
+        { id: `l${level}_g2`, level, title: `[${difficulty}] تحقيق سلسلة انتصارات متتالية`, rewardType: 'gems', rewardAmount: g2 },
+        { id: `l${level}_d1`, level, title: `[ختامية] إتمام جميع مهام المستوى ${level}`, rewardType: 'dollars', rewardAmount: 25 }
+      ];
+    }
+
+    const defaultData = {
+      seasonName: 'الموسم الأول',
+      logoUrl: '',
+      players: {
+        'EMP01': {
+          code: 'EMP01',
+          name: 'لاعب تجريبي',
+          title: 'مـحآࢪب🍁',
+          kingdom: '—',
+          warnings: 0,
+          status: 'نشـط',
+          points: '00',
+          weapons: '—',
+          companion: '—',
+          wisdom: 'آلقو‏‏هہ لآ تآتيـﮯ لمـن يـنتظـرهآ…\nبل لمـن يـمـلگ آلجرآ‏‏هہ لآنتزآعهآ.🍁🔥',
+          level: 1,
+          xp: 0,
+          coins: 0,
+          gems: 0,
+          dollars: 0,
+          abilities: [],
+          completedMissions: []
+        }
+      },
+      shop: [],
+      missions: [
+        ...generateLevelMissions(1),
+        ...generateLevelMissions(2),
+        ...generateLevelMissions(3)
+      ],
+      announcements: [
+        { id: 'a1', text: 'مرحباً بكم في نِـظـام إمـبـايـر (EMPIRE SYSTEM)! بالتوفيق في الموسم الأول.', date: new Date().toLocaleDateString('ar-EG') }
+      ]
+    };
+
+    let state = loadData();
+    let currentUserCode = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function applyLogos() {
+      const src = state.logoUrl || FALLBACK_SVG;
+      const wrap = document.getElementById('loginLogoWrap');
+      wrap.innerHTML = `<img src="${src}" alt="EMPIRE" onerror="this.src='${FALLBACK_SVG}'" />`;
+      document.getElementById('playerMiniLogo').src = src;
+      document.getElementById('adminMiniLogo').src = src;
+    }
+
+    function handleLogin() {
+      const code = document.getElementById('loginCodeInput').value.trim();
+      const err = document.getElementById('loginError');
+      err.textContent = '';
+
+      if (code === ADMIN_CODE) {
+        currentUserCode = ADMIN_CODE;
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        renderAdmin();
+        return;
+      }
+
+      if (state.players[code]) {
+        currentUserCode = code;
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('playerView').classList.remove('hidden');
+        renderPlayer();
+        return;
+      }
+
+      err.textContent = 'الكود غير صحيح.';
+    }
+
+    function logout() {
+      currentUserCode = null;
+      document.getElementById('loginCodeInput').value = '';
+      document.getElementById('playerView').classList.add('hidden');
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    function buildRecordText(p) {
+      const skillsText = p.abilities && p.abilities.length
+        ? p.abilities.map(a => `✧ ${a.name}`).join('\n')
+        : '—';
+
+      return `『〆ᎬᎷᏢᏆᎡᎬ ᏚᎩᏚᎢᎬᎷ✧』
+════『 ${p.title || 'مـحآࢪب🍁'}』メ
+
+👤 آلآسـم : ${p.name}
+🏅 آلمـسـتويـﮯ : ${p.level}
+🚫 آلآنذآࢪآت : ${p.warnings || 0}
+🔥 آلحآلهہ‏‏ : ${p.status || 'نشـط'}
+🏰 آلمـمـلگهہ‏‏ : ${p.kingdom || '—'}
+
+─── ✧ آلثࢪوآت ✧ ───
+
+📜 بآويـنت : ${p.points || '00'}
+🪙 خبࢪهہ‏‏ : ${p.xp} / ${requiredXp(p.level)}
+💰 تيـگنو : ${p.coins}
+💎 جوآهࢪ : ${p.gems}
+💵 دولآࢪ : ${p.dollars}
+
+─── ✧ آلمـقتنيـآت ✧ ───
+
+⚔️ آلآسـلحهہ‏‏ : ${p.weapons || '—'}
+🛡 آلمـهآࢪآت :
+${skillsText}
+📖 آلمـࢪآفق : ${p.companion || '—'}
+
+─── ✧ آلحگمـهہ‏‏ ✧ ───♡
+"${p.wisdom || 'آلقو‏‏هہ لآ تآتيـﮯ لمـن يـنتظـرهآ…\nبل لمـن يـمـلگ آلجرآ‏‏هہ لآنتزآعهآ.'}"🍁🔥`;
+    }
+
+    function renderPlayer() {
+      const p = state.players[currentUserCode];
+      if (!p) return;
+
+      document.getElementById('seasonBadge').textContent = state.seasonName;
+      document.getElementById('pName').textContent = p.name;
+      document.getElementById('pLevel').textContent = p.level;
+      document.getElementById('missionLevelTitle').textContent = p.level;
+
+      const req = requiredXp(p.level);
+      const pct = Math.min(100, Math.round((p.xp / req) * 100));
+      document.getElementById('xpRing').style.setProperty('--deg', (pct * 3.6) + 'deg');
+      document.getElementById('pXpText').textContent = `XP ${p.xp} / ${req}`;
+
+      document.getElementById('pCoins').textContent = p.coins.toLocaleString();
+      document.getElementById('pGems').textContent = p.gems.toLocaleString();
+      document.getElementById('pDollars').textContent = p.dollars.toLocaleString();
+
+      document.getElementById('recordPreview').textContent = buildRecordText(p);
+
+      // Abilities
+      const grid = document.getElementById('playerAbilitiesGrid');
+      if (!p.abilities.length) {
+        grid.innerHTML = `<p class="muted">لا توجد قدرات مضافة بعد.</p>`;
+      } else {
+        grid.innerHTML = p.abilities.map(a => `
+          <div class="ability-card">
+            <img src="${a.img || FALLBACK_SVG}" onerror="this.src='${FALLBACK_SVG}'" alt="${a.name}" />
+            <div class="ability-body">
+              <div style="font-weight:800;">${a.name}</div>
+              <span class="badge" style="margin-top:6px;">${a.category}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Missions for current level
+      const lvlMissions = state.missions.filter(m => Number(m.level) === Number(p.level));
+      const mList = document.getElementById('missionsList');
+      if (!lvlMissions.length) {
+        mList.innerHTML = `<p class="muted">لا توجد مهام مضافة لهذا المستوى بعد.</p>`;
+      } else {
+        mList.innerHTML = lvlMissions.map(m => {
+          const done = p.completedMissions.includes(m.id);
+          const rewardLabel = m.rewardType === 'xp' ? `✨ ${m.rewardAmount} XP`
+            : m.rewardType === 'coins' ? `🪙 ${m.rewardAmount.toLocaleString()} كوينز`
+            : m.rewardType === 'gems' ? `💎 ${m.rewardAmount} جوهرة`
+            : `💵 ${m.rewardAmount}$`;
+          return `
+            <div class="item-row">
+              <div>
+                <div style="font-weight:700;">${m.title}</div>
+                <div class="muted">${rewardLabel}</div>
+              </div>
+              <span class="badge" style="${done ? 'background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:rgba(16,185,129,0.4);' : ''}">
+                ${done ? '✅ مكتملة' : '⏳ قيد التنفيذ'}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function switchPlayerTab(tab) {
+      ['record', 'cards', 'missions'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('#playerView .tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+    }
+
+    function copyRecord() {
+      const text = document.getElementById('recordPreview').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast('تم نسخ السجل بنجاح!'));
+      } else {
+        toast('انسخ النص يدوياً من صندوق السجل.');
+      }
+    }
+
+    function openShop() {
+      document.getElementById('shopModal').classList.remove('hidden');
+      const btns = document.querySelectorAll('#shopModal .tab-btn');
+      renderShop('حقيقية', btns[0]);
+    }
+
+    function renderShop(category, btnEl) {
+      document.querySelectorAll('#shopModal .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const items = state.shop.filter(i => i.category === category);
+      const grid = document.getElementById('shopItemsGrid');
+      if (!items.length) {
+        grid.innerHTML = `<p class="muted">لا توجد قدرات متاحة في هذا القسم حالياً.</p>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(i => {
+        const curLabel = i.currency === 'coins' ? 'كوينز' : i.currency === 'gems' ? 'جوهرة' : '$';
+        return `
+          <div class="ability-card">
+            <img src="${i.img || FALLBACK_SVG}" onerror="this.src='${FALLBACK_SVG}'" alt="${i.name}" />
+            <div class="ability-body">
+              <div style="font-weight:800;">${i.name}</div>
+              <div class="muted" style="margin:6px 0;">السعر: ${i.price} ${curLabel}</div>
+              <button type="button" class="btn-gold w-full" onclick="buyAbility('${i.id}')">شراء</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buyAbility(id) {
+      const p = state.players[currentUserCode];
+      const item = state.shop.find(i => i.id === id);
+      if (!p || !item) return;
+      if (p[item.currency] < item.price) {
+        toast('رصيدك غير كافٍ للشراء!');
+        return;
+      }
+      p[item.currency] -= item.price;
+      p.abilities.push({ id: 'ab_' + Date.now(), name: item.name, category: item.category, img: item.img || '' });
+      saveData();
+      renderPlayer();
+      toast('تم شراء القدرة وإضافتها إلى بطاقاتك!');
+    }
+
+    function openAnnouncements() {
+      const list = document.getElementById('playerAnnList');
+      list.innerHTML = state.announcements.length
+        ? state.announcements.map(a => `
+          <div class="item-row" style="display:block;">
+            <div style="font-size:0.95rem; margin-bottom:6px;">${a.text}</div>
+            <div class="muted">${a.date}</div>
+          </div>
+        `).join('')
+        : `<p class="muted">لا توجد إعلانات حالياً.</p>`;
+      document.getElementById('annModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    /* ADMIN FUNCTIONS */
+    function switchAdminTab(tab) {
+      ['players', 'missions', 'shop', 'announcements', 'settings'].forEach(t => {
+        document.getElementById('atab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('#adminView .tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.atab === tab);
+      });
+    }
+
+    function renderAdmin() {
+      document.getElementById('adminSeasonBadge').textContent = state.seasonName;
+      document.getElementById('aLogoUrl').value = state.logoUrl || '';
+
+      const pKeys = Object.keys(state.players);
+      document.getElementById('aAbilityPlayerSelect').innerHTML = pKeys
+        .map(k => `<option value="${k}">${state.players[k].name} (${k})</option>`).join('');
+
+      document.getElementById('adminPlayersList').innerHTML = pKeys.map(k => {
+        const p = state.players[k];
+        return `
+          <div class="item-row">
+            <div>
+              <strong>${p.name}</strong> <span class="badge">${k}</span>
+              <div class="muted">مستوى ${p.level} · XP ${p.xp}/${requiredXp(p.level)} · 🪙${p.coins} · 💎${p.gems} · 💵${p.dollars}</div>
+              <div class="muted" style="margin-top:4px;">القدرات: ${p.abilities.length ? p.abilities.map((a, idx) => `${a.name} <button type="button" class="btn-danger" style="padding:2px 6px;font-size:0.72rem;" onclick="removePlayerAbility('${k}', ${idx})">حذف</button>`).join(' | ') : 'لا يوجد'}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-ghost" onclick="loadPlayerIntoForm('${k}')">تعديل</button>
+              <button type="button" class="btn-danger" onclick="deletePlayer('${k}')">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('adminMissionsList').innerHTML = state.missions.map(m => `
+        <div class="item-row">
+          <div>
+            <strong>[لفل ${m.level}] ${m.title}</strong>
+            <div class="muted">الجائزة: ${m.rewardAmount} (${m.rewardType})</div>
+          </div>
+          <button type="button" class="btn-danger" onclick="deleteMission('${m.id}')">حذف</button>
+        </div>
+      `).join('');
+
+      document.getElementById('adminShopList').innerHTML = state.shop.length
+        ? state.shop.map(i => `
+          <div class="item-row">
+            <div><strong>${i.name}</strong> <span class="badge">قدرات ${i.category}</span><div class="muted">${i.price} ${i.currency}</div></div>
+            <button type="button" class="btn-danger" onclick="deleteShopItem('${i.id}')">حذف</button>
+          </div>
+        `).join('')
+        : `<p class="muted">المتجر فارغ حالياً.</p>`;
+
+      document.getElementById('adminAnnList').innerHTML = state.announcements.map(a => `
+        <div class="item-row">
+          <div><div>${a.text}</div><div class="muted">${a.date}</div></div>
+          <button type="button" class="btn-danger" onclick="deleteAnnouncement('${a.id}')">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function savePlayer() {
+      const code = document.getElementById('aPlayerCode').value.trim();
+      if (!code) return toast('أدخل كود اللاعب!');
+
+      const existing = state.players[code] || { abilities: [], completedMissions: [] };
+      let lvl = Math.max(1, parseInt(document.getElementById('aPlayerLevel').value) || 1);
+      let xp = Math.max(0, parseInt(document.getElementById('aPlayerXp').value) || 0);
+
+      while (xp >= requiredXp(lvl)) {
+        xp -= requiredXp(lvl);
+        lvl++;
+      }
+
+      state.players[code] = {
+        ...existing,
+        code,
+        name: document.getElementById('aPlayerName').value.trim() || 'لاعب',
+        title: document.getElementById('aPlayerTitle').value.trim() || 'مـحآࢪب🍁',
+        kingdom: document.getElementById('aPlayerKingdom').value.trim() || '—',
+        warnings: parseInt(document.getElementById('aPlayerWarnings').value) || 0,
+        status: document.getElementById('aPlayerStatus').value.trim() || 'نشـط',
+        points: document.getElementById('aPlayerPoints').value.trim() || '00',
+        weapons: document.getElementById('aPlayerWeapons').value.trim() || '—',
+        companion: document.getElementById('aPlayerCompanion').value.trim() || '—',
+        wisdom: document.getElementById('aPlayerWisdom').value.trim(),
+        level: lvl,
+        xp,
+        coins: parseInt(document.getElementById('aPlayerCoins').value) || 0,
+        gems: parseInt(document.getElementById('aPlayerGems').value) || 0,
+        dollars: parseInt(document.getElementById('aPlayerDollars').value) || 0
+      };
+      saveData();
+      renderAdmin();
+      toast('تم حفظ بيانات اللاعب!');
+    }
+
+    function loadPlayerIntoForm(code) {
+      const p = state.players[code];
+      if (!p) return;
+      document.getElementById('aPlayerCode').value = p.code;
+      document.getElementById('aPlayerName').value = p.name;
+      document.getElementById('aPlayerTitle').value = p.title || '';
+      document.getElementById('aPlayerKingdom').value = p.kingdom || '';
+      document.getElementById('aPlayerWarnings').value = p.warnings || 0;
+      document.getElementById('aPlayerStatus').value = p.status || 'نشـط';
+      document.getElementById('aPlayerPoints').value = p.points || '00';
+      document.getElementById('aPlayerWeapons').value = p.weapons || '';
+      document.getElementById('aPlayerCompanion').value = p.companion || '';
+      document.getElementById('aPlayerWisdom').value = p.wisdom || '';
+      document.getElementById('aPlayerLevel').value = p.level;
+      document.getElementById('aPlayerXp').value = p.xp;
+      document.getElementById('aPlayerCoins').value = p.coins;
+      document.getElementById('aPlayerGems').value = p.gems;
+      document.getElementById('aPlayerDollars').value = p.dollars;
+    }
+
+    function deletePlayer(code) {
+      delete state.players[code];
+      saveData();
+      renderAdmin();
+      toast('تم حذف اللاعب.');
+    }
+
+    function addAbilityToPlayer() {
+      const code = document.getElementById('aAbilityPlayerSelect').value;
+      const name = document.getElementById('aAbilityName').value.trim();
+      if (!code || !name) return toast('اختر لاعباً وأدخل اسم القدرة.');
+      state.players[code].abilities.push({
+        id: 'ab_' + Date.now(),
+        name,
+        category: document.getElementById('aAbilityCategory').value,
+        img: document.getElementById('aAbilityImgUrl').value.trim()
+      });
+      document.getElementById('aAbilityName').value = '';
+      document.getElementById('aAbilityImgUrl').value = '';
+      saveData();
+      renderAdmin();
+      toast('تمت إضافة القدرة للاعب!');
+    }
+
+    function removePlayerAbility(code, idx) {
+      state.players[code].abilities.splice(idx, 1);
+      saveData();
+      renderAdmin();
+      toast('تم حذف القدرة.');
+    }
+
+    function addAdminMission() {
+      const level = parseInt(document.getElementById('aMissionLevel').value) || 1;
+      const title = document.getElementById('aMissionTitle').value.trim();
+      const rewardAmount = parseInt(document.getElementById('aMissionRewardAmount').value) || 0;
+      if (!title) return toast('أدخل عنوان المهمة.');
+      state.missions.push({
+        id: 'm_' + Date.now(),
+        level,
+        title,
+        rewardType: document.getElementById('aMissionRewardType').value,
+        rewardAmount
+      });
+      document.getElementById('aMissionTitle').value = '';
+      saveData();
+      renderAdmin();
+      toast('تمت إضافة المهمة.');
+    }
+
+    function deleteMission(id) {
+      state.missions = state.missions.filter(m => m.id !== id);
+      saveData();
+      renderAdmin();
+      toast('تم حذف المهمة.');
+    }
+
+    function addShopItem() {
+      const name = document.getElementById('aShopName').value.trim();
+      const price = parseInt(document.getElementById('aShopPrice').value) || 0;
+      if (!name) return toast('أدخل اسم القدرة.');
+      state.shop.push({
+        id: 'sh_' + Date.now(),
+        name,
+        category: document.getElementById('aShopCategory').value,
+        currency: document.getElementById('aShopCurrency').value,
+        price,
+        img: document.getElementById('aShopImgUrl').value.trim()
+      });
+      document.getElementById('aShopName').value = '';
+      document.getElementById('aShopImgUrl').value = '';
+      saveData();
+      renderAdmin();
+      toast('تمت إضافة القدرة للمتجر.');
+    }
+
+    function deleteShopItem(id) {
+      state.shop = state.shop.filter(i => i.id !== id);
+      saveData();
+      renderAdmin();
+      toast('تم حذف العنصر من المتجر.');
+    }
+
+    function postAnnouncement() {
+      const text = document.getElementById('aAnnText').value.trim();
+      if (!text) return toast('اكتب نص الإعلان.');
+      state.announcements.unshift({
+        id: 'ann_' + Date.now(),
+        text,
+        date: new Date().toLocaleString('ar-EG')
+      });
+      document.getElementById('aAnnText').value = '';
+      saveData();
+      renderAdmin();
+      toast('تم نشر الإعلان!');
+    }
+
+    function deleteAnnouncement(id) {
+      state.announcements = state.announcements.filter(a => a.id !== id);
+      saveData();
+      renderAdmin();
+      toast('تم حذف الإعلان.');
+    }
+
+    function startNewSeason() {
+      const name = document.getElementById('aNewSeasonName').value.trim();
+      if (!name) return toast('اكتب اسم الموسم الجديد.');
+      state.seasonName = name;
+      state.announcements.unshift({
+        id: 'ann_' + Date.now(),
+        text: `🔥 إعلان رسمي: تم إنهاء الموسم السابق وبدء (${name})!`,
+        date: new Date().toLocaleString('ar-EG')
+      });
+      saveData();
+      renderAdmin();
+      toast('تم إطلاق الموسم الجديد!');
+    }
+
+    function updateLogo() {
+      state.logoUrl = document.getElementById('aLogoUrl').value.trim();
+      saveData();
+      applyLogos();
+      toast('تم تحديث الشعار!');
+    }
+
+    function openJsonModal() {
+      document.getElementById('jsonArea').value = JSON.stringify(state, null, 2);
+      document.getElementById('jsonModal').classList.remove('hidden');
+    }
+
+    function copyJson() {
+      const txt = document.getElementById('jsonArea').value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast('تم نسخ JSON!'));
+      }
+    }
+
+    function importJson() {
+      try {
+        const parsed = JSON.parse(document.getElementById('jsonArea').value);
+        state = parsed;
+        saveData();
+        applyLogos();
+        renderAdmin();
+        closeModal('jsonModal');
+        toast('تم استيراد البيانات بنجاح!');
+      } catch (e) {
+        toast('خطأ في صيغة JSON!');
+      }
+    }
+
+    applyLogos();
+  </script>
+</body>
+</html>
